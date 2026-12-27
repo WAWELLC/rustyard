@@ -1723,11 +1723,11 @@ impl Rustyard {
             ));
         }
         if let Some(g) = app.good_to_know() {
-            let mut known = column![text("Good to know").size(NOTICE_SIZE).font(style::SEMIBOLD)].spacing(4);
+            let mut known = column![text(t.apps_good_to_know()).size(NOTICE_SIZE).font(t.semibold_font())].spacing(4);
             for p in &g.points {
-                known = known.push(notice_text(format!("\u{2022} {}", p.sentence())));
+                known = known.push(notice_text(t, format!("\u{2022} {}", p.sentence())));
             }
-            notices.push(notice(known.push(muted(g.from()).size(13)), Tone::Neutral));
+            notices.push(notice(known.push(muted(t, g.from()).size(13)), Tone::Neutral));
         }
         for fix in app.fixes() {
             notices.push(notice(
